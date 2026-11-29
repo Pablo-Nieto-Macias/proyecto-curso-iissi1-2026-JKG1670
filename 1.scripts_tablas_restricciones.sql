@@ -255,9 +255,7 @@ CREATE TABLE Reparaciones (
     fechaCita DATE NOT NULL,
     estado VARCHAR(15) NOT NULL CHECK (estado IN
         ('Pendiente', 'EnCurso', 'Finalizada', 'Cancelada')),
-    tipoReparacion VARCHAR(30) NOT NULL CHECK (tipoReparacion IN
-        ('ITV', 'Mecanicas', 'Electricas', 'ChapaYPintura',
-         'FrenosYSuspension', 'NeumaticosYDireccion')),
+    tipoReparacion VARCHAR(30) NOT NULL,  -- validado por la FK compuesta contra Mecanicos.especialidad
     tallerId INT NOT NULL,
     mecanicoId INT NOT NULL,
     FOREIGN KEY (id) REFERENCES Servicios(id)
@@ -267,7 +265,7 @@ CREATE TABLE Reparaciones (
     -- y su especialidad tiene que coincidir con el tipo de reparacion
     FOREIGN KEY (mecanicoId, tallerId, tipoReparacion) REFERENCES Mecanicos(id, tallerId, especialidad)
         ON DELETE RESTRICT
-        ON UPDATE CASCADE,
+        ON UPDATE RESTRICT,
     CONSTRAINT RN14 CHECK (precio >= 0),
     CONSTRAINT RN15 CHECK (duracion > 0)
 );
