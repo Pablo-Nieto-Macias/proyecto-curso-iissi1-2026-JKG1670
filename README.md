@@ -338,13 +338,15 @@ Como mecánico, quiero que los datos introducidos no se pierdan si se corta la c
 
 ### 5.1. Diagramas de clases UML
 
-<img width="2616" height="1302" alt="modelado_conceptual" src="https://github.com/user-attachments/assets/2dc7e6aa-350a-42e3-a2c7-3c6558f64b2a" />
+<img width="3760" height="1302" alt="BLOBSA" src="https://github.com/user-attachments/assets/6fc5f97b-ba2f-4a59-a8f6-9ffb01377271" />
+
 
 
 
 ### 5.2. Escenarios de prueba
 
-<img width="3200" height="1219" alt="blob_sa_escenario_prueba" src="https://github.com/user-attachments/assets/3337a749-9998-42f9-bf04-f1c9b8f70af2" />
+<img width="3172" height="1219" alt="blob_sa_escenario_prueba_final" src="https://github.com/user-attachments/assets/a7e5d35b-2d4f-4336-8981-97ffa00538f0" />
+
 
 
 
