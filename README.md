@@ -205,13 +205,9 @@ quiero consultar la puntuación media y el número de reseñas de las reparacion
 <u>Pruebas de aceptación</u>
 
 -Se muestra una fila por cada taller con al menos una reseña de reparación, con su nombre, el número de reseñas y la puntuación media.
-
 -La media se calcula solo con las reseñas de las reparaciones realizadas en ese taller; las reseñas de ventas no cuentan.
-
 -La media se muestra con dos decimales y siempre está entre 1 y 5 (RN-16).
-
 -Los talleres se ordenan de mayor a menor puntuación media.
-
 -Solo el administrador puede acceder a esta consulta.
 
 **RF10 - Recambios con stock bajo**
