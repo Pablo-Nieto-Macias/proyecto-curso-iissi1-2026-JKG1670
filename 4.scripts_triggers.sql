@@ -1,7 +1,6 @@
 -- =====================================================
 -- TRIGGERS - BLOB S.A.
--- Ejecutar despues del script de creacion de tablas (y antes o despues de poblar).
---
+
 -- Reglas que NO necesitan trigger (ya estan en el script de creacion de tablas):
 --   RN-1: matricula UNIQUE en Vehiculos.
 --   RN-4: email UNIQUE en Usuarios.
