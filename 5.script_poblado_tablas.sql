@@ -1,6 +1,5 @@
 -- =====================================================
 -- POBLAR DATOS - BLOB S.A.
--- Ejecutar despues del script de creacion de tablas.
 -- Los id AUTO_INCREMENT se asignan en orden de insercion (empiezan en 1),
 -- y las tablas hijas los referencian por ese orden.
 -- =====================================================
