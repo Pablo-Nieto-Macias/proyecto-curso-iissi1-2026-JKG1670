@@ -205,9 +205,13 @@ quiero consultar la puntuación media y el número de reseñas de las reparacion
 <u>Pruebas de aceptación</u>
 
 -Se muestra una fila por cada taller con al menos una reseña de reparación, con su nombre, el número de reseñas y la puntuación media.
+
 -La media se calcula solo con las reseñas de las reparaciones realizadas en ese taller; las reseñas de ventas no cuentan.
+
 -La media se muestra con dos decimales y siempre está entre 1 y 5 (RN-16).
+
 -Los talleres se ordenan de mayor a menor puntuación media.
+
 -Solo el administrador puede acceder a esta consulta.
 
 **RF10 - Recambios con stock bajo**
@@ -217,10 +221,14 @@ quiero listar los recambios cuyo stock es inferior a un umbral, junto con las un
 
 <u>Pruebas de aceptación</u>
 
--El mecánico indica el umbral y se listan los recambios con un stock estrictamente inferior a él.
--Para cada recambio se muestra su nombre, si es original, su stock actual y las unidades pedidas que aún no han llegado.
+-El mecánico indica el umbral y se listan los recambios con un stock estrictamente inferior a él.  
+
+-Para cada recambio se muestra su nombre, si es original, su stock actual y las unidades pedidas que aún no han llegado
+
 -Se consideran pendientes las unidades de los pedidos sin fecha de llegada (RN-19).
+
 -Los recambios que nunca se han pedido aparecen con 0 unidades pendientes.
+
 -Se ordenan por stock, de menor a mayor.
 
 **RF11 - Seguros próximos a vencer**
@@ -231,10 +239,15 @@ quiero listar los seguros de mi gestoría que vencen en los próximos días, con
 <u>Pruebas de aceptación</u>
 
 -Solo se muestran los seguros de la gestoría en la que trabaja el gestor (RN-5).
+
 -El gestor indica el número de días y se listan los seguros cuya fecha de fin está entre hoy y hoy más esos días.
+
 -Los seguros que ya han vencido no aparecen.
+
 -Para cada seguro se muestra el vehículo (matrícula, marca y modelo), el propietario (nombre, correo y teléfono), el tipo de seguro, el sistema de pagos, la fecha de fin y los días que quedan.
+
 -Si el vehículo no tiene cliente propietario, el seguro aparece igualmente con los datos del propietario vacíos.
+
 -Se ordenan por fecha de fin, primero los que vencen antes.
 
 **RF12 - Reseñas por debajo de la media**
@@ -245,9 +258,13 @@ quiero listar las reseñas cuya puntuación es inferior a la media de todas las 
 <u>Pruebas de aceptación</u>
 
 -La media se calcula sobre todas las reseñas registradas y se muestra junto a cada reseña.
+
 -Solo se listan las reseñas con una puntuación estrictamente inferior a la media; las iguales o superiores no aparecen.
+
 -Para cada reseña se muestra el cliente, la puntuación, el comentario, la fecha de publicación y si es de una venta o de una reparación.
+
 -Se ordenan de menor a mayor puntuación.
+
 -Si ninguna reseña está por debajo de la media, la lista queda vacía.
 
 
