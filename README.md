@@ -426,7 +426,8 @@ Como mecánico, quiero que los datos introducidos no se pierdan si se corta la c
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
 
 
-<img width="1351" height="817" alt="Captura de pantalla 2026-11-18 171845" src="https://github.com/user-attachments/assets/b69b91c8-4bc1-4547-bff9-d81fd888e4aa" />
+<img width="1045" height="750" alt="Captura de pantalla 2026-12-11 181133" src="https://github.com/user-attachments/assets/cb9f3f98-913a-487f-9f05-2edcbfc30612" />
+
 
 
 
