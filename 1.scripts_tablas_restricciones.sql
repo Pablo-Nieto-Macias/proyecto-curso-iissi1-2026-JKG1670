@@ -222,10 +222,10 @@ CREATE TABLE Ventas (
         ON UPDATE CASCADE,
     FOREIGN KEY (compradorId) REFERENCES Clientes(id)
         ON DELETE RESTRICT
-        ON UPDATE CASCADE,
+        ON UPDATE RESTRICT,
     FOREIGN KEY (vendedorId) REFERENCES Clientes(id)
         ON DELETE RESTRICT
-        ON UPDATE CASCADE,
+        ON UPDATE RESTRICT,
     FOREIGN KEY (comercialId) REFERENCES Comerciales(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
