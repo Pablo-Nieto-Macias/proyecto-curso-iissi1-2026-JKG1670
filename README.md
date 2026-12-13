@@ -606,3 +606,12 @@ Las restricciones de completitud y de disjunción del modelo conceptual no se pu
 
 
 ## Referencias
+Nos hemos inspirado en el concepto actual de concesionario en España. Para ello, hemos usado los apuntes de la asignatura Introducción a la Ingeniería del Software y a los Sistemas de Información.
+Tema 1: aprendimos que efectivamente, la fase de mantenimiento es la más cara, cuando debíamos hacer un cambio porque detectábamos un error teníamos que rehacer el modelado conceptual, el escenario de pruebas...
+Tema 2: hemos usado metodologías agiles a lo largo del proyecto (ej: individuos e interacciones sobre procesos y herramientas)
+Tema 4: entender para qué sirve cada requisito, saber hacer la matriz de trazabilidad y para qué sirve...
+Temas 3+6+9: entender conceptos de bases de datos
+Tema 5: poder hacer en condiciones el modelado conceptual de nuestro proyecto
+Tema 7+8: que nuestra base de datos pueda estar en tercera forma normal y su modelado relacional listo
+Temas 10+11+12: haber podido programar en SQL los scripts correctamente
+Tema 13: saber hacer pruebas y como hacerlas para revisar posibles fallos de nuestro proyecto
