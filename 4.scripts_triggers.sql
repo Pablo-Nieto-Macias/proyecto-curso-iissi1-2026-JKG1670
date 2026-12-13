@@ -3,15 +3,20 @@
 --   RN-3: FK compuesta de Reparaciones hacia Mecanicos
 --   RN-4: email UNIQUE en Usuarios
 -- Con trigger: RN-2, RN-5, RN-6 y RN-7
+-- (los de RN-5 y RN-7 sirven para INSERT y UPDATE a la vez, hace falta MariaDB 12 o superior)
 
 DROP TRIGGER IF EXISTS RN2_reparacion_vehiculo_con_cliente;
+DROP TRIGGER IF EXISTS RN5_comerciales;
+DROP TRIGGER IF EXISTS RN5_gestores;
+DROP TRIGGER IF EXISTS RN5_mecanicos;
+DROP TRIGGER IF EXISTS RN6_venta_vehiculo_vendido;
+DROP TRIGGER IF EXISTS RN7_reparacion_dia_cliente;
 DROP TRIGGER IF EXISTS RN5_comerciales_insert;
 DROP TRIGGER IF EXISTS RN5_comerciales_update;
 DROP TRIGGER IF EXISTS RN5_gestores_insert;
 DROP TRIGGER IF EXISTS RN5_gestores_update;
 DROP TRIGGER IF EXISTS RN5_mecanicos_insert;
 DROP TRIGGER IF EXISTS RN5_mecanicos_update;
-DROP TRIGGER IF EXISTS RN6_venta_vehiculo_vendido;
 DROP TRIGGER IF EXISTS RN7_reparacion_dia_cliente_insert;
 DROP TRIGGER IF EXISTS RN7_reparacion_dia_cliente_update;
 DROP PROCEDURE IF EXISTS comprobar_un_establecimiento_por_empleado;
@@ -51,43 +56,22 @@ BEGIN
     END IF;
 END //
 
-CREATE TRIGGER RN5_comerciales_insert
-BEFORE INSERT ON Comerciales
+CREATE TRIGGER RN5_comerciales
+BEFORE INSERT OR UPDATE ON Comerciales
 FOR EACH ROW
 BEGIN
     CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.puntoVentaId, 'Comerciales');
 END //
 
-CREATE TRIGGER RN5_comerciales_update
-BEFORE UPDATE ON Comerciales
-FOR EACH ROW
-BEGIN
-    CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.puntoVentaId, 'Comerciales');
-END //
-
-CREATE TRIGGER RN5_gestores_insert
-BEFORE INSERT ON Gestores
+CREATE TRIGGER RN5_gestores
+BEFORE INSERT OR UPDATE ON Gestores
 FOR EACH ROW
 BEGIN
     CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.gestoriaId, 'Gestores');
 END //
 
-CREATE TRIGGER RN5_gestores_update
-BEFORE UPDATE ON Gestores
-FOR EACH ROW
-BEGIN
-    CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.gestoriaId, 'Gestores');
-END //
-
-CREATE TRIGGER RN5_mecanicos_insert
-BEFORE INSERT ON Mecanicos
-FOR EACH ROW
-BEGIN
-    CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.tallerId, 'Mecanicos');
-END //
-
-CREATE TRIGGER RN5_mecanicos_update
-BEFORE UPDATE ON Mecanicos
+CREATE TRIGGER RN5_mecanicos
+BEFORE INSERT OR UPDATE ON Mecanicos
 FOR EACH ROW
 BEGIN
     CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.tallerId, 'Mecanicos');
@@ -137,15 +121,8 @@ BEGIN
     END IF;
 END //
 
-CREATE TRIGGER RN7_reparacion_dia_cliente_insert
-BEFORE INSERT ON Reparaciones
-FOR EACH ROW
-BEGIN
-    CALL comprobar_una_reparacion_por_dia(NEW.id, NEW.fechaCita, NEW.estado);
-END //
-
-CREATE TRIGGER RN7_reparacion_dia_cliente_update
-BEFORE UPDATE ON Reparaciones
+CREATE TRIGGER RN7_reparacion_dia_cliente
+BEFORE INSERT OR UPDATE ON Reparaciones
 FOR EACH ROW
 BEGIN
     CALL comprobar_una_reparacion_por_dia(NEW.id, NEW.fechaCita, NEW.estado);
