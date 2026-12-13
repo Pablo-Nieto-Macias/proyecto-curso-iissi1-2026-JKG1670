@@ -383,7 +383,8 @@ Como mecánico quiero disponer de la siguiente información sobre mi estado en e
 **RN-23:** la cantidad de recambios solicitados en un pedido debe ser mayor que cero.
 
 ### 4.2. Mapa de historias de usuario (opcional)
-<img width="1879" height="837" alt="image" src="https://github.com/user-attachments/assets/6ec44f62-d2ed-4cd3-a36c-76406fa80179" />
+<img width="4800" height="1560" alt="mapa_historias_usuario" src="https://github.com/user-attachments/assets/bedb85bb-7067-4c84-8297-1fa27e1aea06" />
+
 
 ### 4.3. Requisitos no funcionales (opcional)
 
@@ -426,7 +427,8 @@ Como mecánico, quiero que los datos introducidos no se pierdan si se corta la c
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
 
 
-<img width="1045" height="750" alt="Captura de pantalla 2026-12-11 181133" src="https://github.com/user-attachments/assets/cb9f3f98-913a-487f-9f05-2edcbfc30612" />
+<img width="3800" height="2774" alt="matriz_trazabilidad_corregida" src="https://github.com/user-attachments/assets/324a2c7a-8737-417f-8447-1ade33b02ee0" />
+
 
 
 
