@@ -22,15 +22,13 @@ DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Clientes;
 DROP TABLE IF EXISTS Usuarios;
 
--- =====================================================
 -- USUARIOS
--- =====================================================
 CREATE TABLE Usuarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
     dni VARCHAR(9) UNIQUE NOT NULL,
     nombreCompleto VARCHAR(255) NOT NULL,
     telefono VARCHAR(15) NOT NULL,
-    email VARCHAR(255) UNIQUE NOT NULL,  -- RN 4
+    email VARCHAR(255) UNIQUE NOT NULL,  -- RN-4
     contrasena VARCHAR(255) NOT NULL,
     fechaRegistro DATE NOT NULL,
     CONSTRAINT RN8 CHECK(CHAR_LENGTH(contrasena) >= 8)
@@ -62,9 +60,7 @@ CREATE TABLE Administradores (
         ON UPDATE CASCADE
 );
 
--- =====================================================
 -- ESTABLECIMIENTOS
--- =====================================================
 CREATE TABLE Establecimientos (
     id INT PRIMARY KEY AUTO_INCREMENT,
     direccion VARCHAR(255) NOT NULL,
@@ -96,11 +92,10 @@ CREATE TABLE Talleres (
 CREATE TABLE Horarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
     establecimientoId INT NOT NULL,
-    -- Un dia suelto ('L') o un intervalo de dias ('L-V'). L, M, X, J, V, S, D
-    -- (X = miercoles). En un intervalo, el primer dia va antes que el segundo.
-    diaSemana VARCHAR(3) NOT NULL CHECK (diaSemana REGEXP '^[LMXJVSD](-[LMXJVSD])?$'
-        AND (CHAR_LENGTH(diaSemana) = 1
-             OR LOCATE(SUBSTRING(diaSemana, 1, 1), 'LMXJVSD') < LOCATE(SUBSTRING(diaSemana, 3, 1), 'LMXJVSD'))),
+    -- un dia (L) o un intervalo (L-V). X es el miercoles
+    diaSemana VARCHAR(3) NOT NULL CHECK (diaSemana IN
+        ('L', 'M', 'X', 'J', 'V', 'S', 'D',
+         'L-J', 'L-V', 'L-S', 'L-D', 'M-V', 'S-D')),
     horaApertura TIME NOT NULL,
     horaCierre TIME NOT NULL,
     FOREIGN KEY (establecimientoId) REFERENCES Establecimientos(id)
@@ -110,9 +105,7 @@ CREATE TABLE Horarios (
     UNIQUE (establecimientoId, diaSemana, horaApertura)
 );
 
--- =====================================================
 -- ROLES DE EMPLEADO
--- =====================================================
 CREATE TABLE Comerciales (
     id INT PRIMARY KEY,
     puntoVentaId INT NOT NULL,
@@ -147,12 +140,10 @@ CREATE TABLE Mecanicos (
     FOREIGN KEY (tallerId) REFERENCES Talleres(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
-    UNIQUE (id, tallerId, especialidad)  -- necesario para la FK compuesta de Reparaciones (RN-3)
+    UNIQUE (id, tallerId, especialidad)
 );
 
--- =====================================================
 -- VEHICULOS
--- =====================================================
 CREATE TABLE Vehiculos (
     id INT PRIMARY KEY AUTO_INCREMENT,
     matricula VARCHAR(10) UNIQUE NOT NULL,  -- RN-1
@@ -164,8 +155,8 @@ CREATE TABLE Vehiculos (
         ('Electrico', 'Hibrido', 'Gasolina', 'Diesel')),
     estado VARCHAR(15) NOT NULL CHECK (estado IN
         ('Disponible', 'Vendido', 'EnReparacion')),
-    clienteId INT,       -- propietario (cliente); NULL si el vehiculo es del concesionario
-    puntoVentaId INT,    -- punto de venta donde se exhibe (asociacion exhibe); NULL si no esta expuesto
+    clienteId INT,       -- propietario, NULL si es del concesionario
+    puntoVentaId INT,    -- punto de venta donde se exhibe, NULL si no esta expuesto
     FOREIGN KEY (clienteId) REFERENCES Clientes(id)
         ON DELETE SET NULL
         ON UPDATE CASCADE,
@@ -207,9 +198,7 @@ CREATE TABLE Seguros (
     CONSTRAINT RN22 CHECK (fechaContratacion <= fechaInicioSeguro)
 );
 
--- =====================================================
 -- SERVICIOS (ventas y reparaciones)
--- =====================================================
 CREATE TABLE Servicios (
     id INT PRIMARY KEY AUTO_INCREMENT,
     fecha DATE NOT NULL,
@@ -221,16 +210,12 @@ CREATE TABLE Servicios (
 
 CREATE TABLE Ventas (
     id INT PRIMARY KEY,
-    -- Solo hay fecha de publicacion cuando el concesionario vende (es quien publica el anuncio).
-    -- Si el cliente vende su vehiculo al concesionario, no hay publicacion: NULL.
     fechaPublicacion DATE,
     tipo VARCHAR(15) NOT NULL CHECK (tipo IN
         ('Ocasion', 'KM0', 'Nuevo', 'SemiNuevo', 'SegundaMano')),
     precioVenta DECIMAL(10, 2) NOT NULL,
-    -- En cada venta interviene un unico cliente: comprador (el concesionario vende)
-    -- o vendedor (el cliente vende al concesionario). La otra parte es siempre el concesionario.
-    compradorId INT,
-    vendedorId INT,
+    compradorId INT,  -- si compra un cliente
+    vendedorId INT,   -- si vende un cliente
     comercialId INT NOT NULL,
     FOREIGN KEY (id) REFERENCES Servicios(id)
         ON DELETE CASCADE
@@ -251,18 +236,17 @@ CREATE TABLE Reparaciones (
     id INT PRIMARY KEY,
     descripcion TEXT NOT NULL,
     precio DECIMAL(10, 2) NOT NULL,
-    duracion INT NOT NULL, -- en minutos
+    duracion INT NOT NULL,  -- en minutos
     fechaCita DATE NOT NULL,
     estado VARCHAR(15) NOT NULL CHECK (estado IN
         ('Pendiente', 'EnCurso', 'Finalizada', 'Cancelada')),
-    tipoReparacion VARCHAR(30) NOT NULL,  -- validado por la FK compuesta contra Mecanicos.especialidad
+    tipoReparacion VARCHAR(30) NOT NULL,
     tallerId INT NOT NULL,
     mecanicoId INT NOT NULL,
     FOREIGN KEY (id) REFERENCES Servicios(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    -- FK compuesta (RN-3): el mecanico tiene que pertenecer al taller de la reparacion
-    -- y su especialidad tiene que coincidir con el tipo de reparacion
+    -- RN-3: el mecanico es del taller y su especialidad coincide con el tipo de reparacion
     FOREIGN KEY (mecanicoId, tallerId, tipoReparacion) REFERENCES Mecanicos(id, tallerId, especialidad)
         ON DELETE RESTRICT
         ON UPDATE RESTRICT,
@@ -287,9 +271,7 @@ CREATE TABLE Resenas (
     CONSTRAINT RN16 CHECK (puntuacion BETWEEN 1 AND 5)
 );
 
--- =====================================================
 -- RECAMBIOS
--- =====================================================
 CREATE TABLE Recambios (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(255) NOT NULL,
