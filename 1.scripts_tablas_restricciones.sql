@@ -229,7 +229,7 @@ CREATE TABLE Ventas (
     FOREIGN KEY (comercialId) REFERENCES Comerciales(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
-    CONSTRAINT RN21 CHECK (precioVenta >= 0)
+    CONSTRAINT RN21 CHECK (precioVenta >= 0),
     CONSTRAINT CHK_Venta_UnCliente CHECK (
     (compradorId IS NOT NULL AND vendedorId IS NULL)
     OR
