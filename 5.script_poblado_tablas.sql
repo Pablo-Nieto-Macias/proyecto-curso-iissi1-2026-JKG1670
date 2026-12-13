@@ -7,17 +7,17 @@
 -- Insertar datos en la tabla Usuarios
 -- Usuarios 1-3: clientes | 4: administrador | 5-6: comerciales | 7: gestor | 8-11: mecanicos
 INSERT INTO Usuarios (dni, nombreCompleto, telefono, email, contrasena, fechaRegistro) VALUES
-('11111111A', 'Ana Lopez Ruiz', '600111001', 'ana.lopez@example.com', 'password123', '2026-01-15'),               -- id 1
-('22222222B', 'Luis Perez Gomez', '600111002', 'luis.perez@example.com', 'password123', '2026-02-03'),            -- id 2
-('33333333C', 'Marta Soler Vega', '600111003', 'marta.soler@example.com', 'password123', '2026-03-20'),            -- id 3
-('44444444D', 'Carlos Admin Ortega', '600222001', 'carlos.admin@blob.example.com', 'password123', '2025-06-01'),   -- id 4
-('55555555E', 'Elena Navarro Cruz', '600222002', 'elena.navarro@blob.example.com', 'password123', '2025-09-01'),   -- id 5
-('66666666F', 'Pablo Dominguez Gil', '600222003', 'pablo.dominguez@blob.example.com', 'password123', '2025-11-10'), -- id 6
-('77777777G', 'Rosa Campos Ibanez', '600222004', 'rosa.campos@blob.example.com', 'password123', '2025-07-15'),     -- id 7
-('88888888H', 'Jorge Martin Rey', '600222005', 'jorge.martin@blob.example.com', 'password123', '2025-05-20'),      -- id 8
-('99999999J', 'Sofia Vidal Mora', '600222006', 'sofia.vidal@blob.example.com', 'password123', '2025-08-05'),       -- id 9
-('10101010K', 'Raul Castro Pena', '600222007', 'raul.castro@blob.example.com', 'password123', '2026-01-08'),      -- id 10
-('12121212L', 'Irene Sanz Molina', '600222008', 'irene.sanz@blob.example.com', 'password123', '2026-02-17');       -- id 11
+('11111111A', 'Ana Lopez Ruiz', '600111001', 'ana.lopez@example.com', 'password123', '2026-01-15'),               
+('22222222B', 'Luis Perez Gomez', '600111002', 'luis.perez@example.com', 'password123', '2026-02-03'),            
+('33333333C', 'Marta Soler Vega', '600111003', 'marta.soler@example.com', 'password123', '2026-03-20'),           
+('44444444D', 'Carlos Admin Ortega', '600222001', 'carlos.admin@blob.example.com', 'password123', '2025-06-01'),  
+('55555555E', 'Elena Navarro Cruz', '600222002', 'elena.navarro@blob.example.com', 'password123', '2025-09-01'),  
+('66666666F', 'Pablo Dominguez Gil', '600222003', 'pablo.dominguez@blob.example.com', 'password123', '2025-11-10'), 
+('77777777G', 'Rosa Campos Ibanez', '600222004', 'rosa.campos@blob.example.com', 'password123', '2025-07-15'),    
+('88888888H', 'Jorge Martin Rey', '600222005', 'jorge.martin@blob.example.com', 'password123', '2025-05-20'),     
+('99999999J', 'Sofia Vidal Mora', '600222006', 'sofia.vidal@blob.example.com', 'password123', '2025-08-05'),       
+('10101010K', 'Raul Castro Pena', '600222007', 'raul.castro@blob.example.com', 'password123', '2026-01-08'),     
+('12121212L', 'Irene Sanz Molina', '600222008', 'irene.sanz@blob.example.com', 'password123', '2026-02-17');                                            
 
 -- Insertar datos en la tabla Clientes
 -- Corresponde a los usuarios cliente (1, 2 y 3)
@@ -46,11 +46,11 @@ INSERT INTO Administradores (id) VALUES
 -- Insertar datos en la tabla Establecimientos
 -- Establecimientos 1-2: puntos de venta | 3: gestoria | 4-5: talleres
 INSERT INTO Establecimientos (direccion, nombre, telefono) VALUES
-('Calle Betis 12, Sevilla', 'BLOB Ocasion Aljarafe', '954000001'),                    -- id 1
-('Avenida de la Innovacion 5, Sevilla', 'BLOB Ventas Centro', '954000002'),           -- id 2
-('Calle Gestoria 3, Mairena del Aljarafe', 'Gestoria Aljarafe', '954000003'),         -- id 3
-('Poligono Store, nave 8, Sevilla', 'Taller BLOB Norte', '954000004'),                -- id 4
-('Poligono Calonge, nave 2, Sevilla', 'Taller BLOB Sur', '954000005');                -- id 5
+('Calle Betis 12, Sevilla', 'BLOB Ocasion Aljarafe', '954000001'),                    
+('Avenida de la Innovacion 5, Sevilla', 'BLOB Ventas Centro', '954000002'),           
+('Calle Gestoria 3, Mairena del Aljarafe', 'Gestoria Aljarafe', '954000003'),        
+('Poligono Store, nave 8, Sevilla', 'Taller BLOB Norte', '954000004'),              
+('Poligono Calonge, nave 2, Sevilla', 'Taller BLOB Sur', '954000005');             
 
 -- Insertar datos en la tabla PuntosDeVenta
 INSERT INTO PuntosDeVenta (id) VALUES
