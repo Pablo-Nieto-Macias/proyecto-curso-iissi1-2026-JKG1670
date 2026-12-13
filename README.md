@@ -14,7 +14,7 @@ A nivel de estructura, su empresa cuenta con numerosos establecimientos por toda
 
 En cuanto a sus expectativas, él espera que el negocio crezca exponencialmente además de que gané buena fama a través de las reseñas y, ya que nuestros servicios son los líderes en calidad-precio y el buen resultado de este proyecto nos propulsaría aún más lejos
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/e1c37026-a2d1-49bd-a08d-a912095cda89" />
+<img width="1536" alt="image" src="https://github.com/user-attachments/assets/e1c37026-a2d1-49bd-a08d-a912095cda89" />
 
 ## 2. Glosario de términos
 
@@ -35,14 +35,14 @@ En cuanto a sus expectativas, él espera que el negocio crezca exponencialmente 
 - Recambios: piezas que se le cambiarán al vehículo cuando esté defectuoso durante las reparaciones, podrán ser originales o no.
 
 - Talleres: espacios con los que cuenta el concesionario en donde se reparan vehículos.
-<center><img width="330" height="181" alt="image" src="https://github.com/user-attachments/assets/85f8076d-a982-475a-a07a-40b907f9db78" /></center>
+<center><img width="330" alt="image" src="https://github.com/user-attachments/assets/85f8076d-a982-475a-a07a-40b907f9db78" /></center>
 
 - Usuario: toda persona que puede acceder al sistema. Son o bien clientes, que compran o venden vehículos y solicitan reparaciones, o bien empleados, con distintos privilegios.
 
 - Vehículo: sean motos, coches, camiones… serán arreglados en los talleres y vendidos en los puntos de venta.
 
 - Venta: operación en la que interviene el concesionario y un cliente. Puede ser que el concesionario venda un vehículo a un cliente (el cliente es el comprador) o que un cliente venda su vehículo al concesionario a cambio de dinero (el cliente es el vendedor). No existen ventas directas entre clientes.
-<center><img width="330" height="181" alt="image" src="https://github.com/user-attachments/assets/2754d09d-1169-493e-82b6-6817df50d41c" /></center>
+<center><img width="330" alt="image" src="https://github.com/user-attachments/assets/2754d09d-1169-493e-82b6-6817df50d41c" /></center>
 
 
 ## 3. Visión general del sistema
