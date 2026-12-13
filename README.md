@@ -604,8 +604,6 @@ Las restricciones de completitud y de disjunción del modelo conceptual no se pu
 <img width="1753" height="897" alt="Traceability Matrix_ Entities, Rules and Constraints" src="https://github.com/user-attachments/assets/ad7e3697-1fdb-4d6e-b1ca-7d7c65e505da" />
 
 
-
-## Referencias
 ## Referencias
 
 Nos hemos inspirado en el concepto actual de concesionario en España. Para ello, hemos usado los apuntes de la asignatura Introducción a la Ingeniería del Software y a los Sistemas de Información:
