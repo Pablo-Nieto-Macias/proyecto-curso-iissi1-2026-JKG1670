@@ -21,10 +21,11 @@ En cuanto a sus expectativas, él espera que el negocio crezca exponencialmente 
 - Clientes: usuarios que compran vehículos al concesionario, le venden los suyos o solicitan una reparación.
 
 - Empleados: Se diferencian en ser mecánico, que trabajan en talleres, comercial, que está enfocado en la venta de coches y trabajan en los puntos de venta, gestor, que trabaja en una gestoría o administrador.
+  - Administrador: empleado con acceso total al sistema. Gestiona los establecimientos, da de alta y administra al resto de usuarios y asigna a los trabajadores a su establecimiento. A diferencia del resto de empleados, no está vinculado a ningún establecimiento concreto.
   - Comercial: empleado que trabaja en el punto de venta encargado de vender los vehículos.
       <img width="330" alt="image" src="https://github.com/user-attachments/assets/4ad987d6-d08f-43b2-9705-95e4df5e42d1" />
-  - Mecánico: empleados que trabajan en talleres reparando vehículos enviados para clientes.
   - Gestor: empleado que trabaja en una gestoría y se encarga de los seguros de los vehículos vendidos.
+  - Mecánico: empleados que trabajan en talleres reparando vehículos enviados para clientes.
 
 - Fotos: imagen de los vehículos a vender.
 
@@ -33,6 +34,12 @@ En cuanto a sus expectativas, él espera que el negocio crezca exponencialmente 
 - Punto de venta: espacio físico en donde se venden los vehículos.
 
 - Recambios: piezas que se le cambiarán al vehículo cuando esté defectuoso durante las reparaciones, podrán ser originales o no.
+
+- Reseña: valoración que un cliente hace de un servicio (venta o reparación) en el que ha intervenido. Incluye una puntuación de 1 a 5, un comentario y la fecha de publicación. Un cliente solo puede escribir una reseña por servicio y puede editarla una vez publicada.
+
+- Seguro: póliza de un vehículo vendido, gestionada por una gestoría. Tiene un tipo (obligatorio, parcial o completo), un sistema de pagos (mensual, trimestral o anual) y tres fechas: contratación, inicio y fin de la cobertura.
+
+- Servicio: operación que se realiza sobre un vehículo y queda registrada con su fecha. Puede ser una venta o una reparación, y siempre es exactamente una de las dos.
 
 - Talleres: espacios con los que cuenta el concesionario en donde se reparan vehículos.
 <center><img width="330" alt="image" src="https://github.com/user-attachments/assets/85f8076d-a982-475a-a07a-40b907f9db78" /></center>
