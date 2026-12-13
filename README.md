@@ -22,7 +22,7 @@ En cuanto a sus expectativas, él espera que el negocio crezca exponencialmente 
 
 - Empleados: Se diferencian en ser mecánico, que trabajan en talleres, comercial, que está enfocado en la venta de coches y trabajan en los puntos de venta, gestor, que trabaja en una gestoría o administrador.
   - Comercial: empleado que trabaja en el punto de venta encargado de vender los vehículos.
-      <img width="330" height="181" alt="image" src="https://github.com/user-attachments/assets/4ad987d6-d08f-43b2-9705-95e4df5e42d1" />
+      <img width="330" alt="image" src="https://github.com/user-attachments/assets/4ad987d6-d08f-43b2-9705-95e4df5e42d1" />
   - Mecánico: empleados que trabajan en talleres reparando vehículos enviados para clientes.
   - Gestor: empleado que trabaja en una gestoría y se encarga de los seguros de los vehículos vendidos.
 
@@ -606,12 +606,15 @@ Las restricciones de completitud y de disjunción del modelo conceptual no se pu
 
 
 ## Referencias
-Nos hemos inspirado en el concepto actual de concesionario en España. Para ello, hemos usado los apuntes de la asignatura Introducción a la Ingeniería del Software y a los Sistemas de Información.
-Tema 1: aprendimos que efectivamente, la fase de mantenimiento es la más cara, cuando debíamos hacer un cambio porque detectábamos un error teníamos que rehacer el modelado conceptual, el escenario de pruebas...
-Tema 2: hemos usado metodologías agiles a lo largo del proyecto (ej: individuos e interacciones sobre procesos y herramientas)
-Tema 4: entender para qué sirve cada requisito, saber hacer la matriz de trazabilidad y para qué sirve...
-Temas 3+6+9: entender conceptos de bases de datos
-Tema 5: poder hacer en condiciones el modelado conceptual de nuestro proyecto
-Tema 7+8: que nuestra base de datos pueda estar en tercera forma normal y su modelado relacional listo
-Temas 10+11+12: haber podido programar en SQL los scripts correctamente
-Tema 13: saber hacer pruebas y como hacerlas para revisar posibles fallos de nuestro proyecto
+## Referencias
+
+Nos hemos inspirado en el concepto actual de concesionario en España. Para ello, hemos usado los apuntes de la asignatura Introducción a la Ingeniería del Software y a los Sistemas de Información:
+
+- **Tema 1:** aprendimos que, efectivamente, la fase de mantenimiento es la más cara: cuando debíamos hacer un cambio porque detectábamos un error, teníamos que rehacer el modelado conceptual, el escenario de pruebas...
+- **Tema 2:** hemos usado metodologías ágiles a lo largo del proyecto (ej: individuos e interacciones sobre procesos y herramientas).
+- **Tema 4:** entender para qué sirve cada requisito, saber hacer la matriz de trazabilidad y para qué sirve...
+- **Temas 3+6+9:** entender conceptos de bases de datos.
+- **Tema 5:** poder hacer en condiciones el modelado conceptual de nuestro proyecto.
+- **Temas 7+8:** que nuestra base de datos pueda estar en tercera forma normal y su modelado relacional listo.
+- **Temas 10+11+12:** haber podido programar en SQL los scripts correctamente.
+- **Tema 13:** saber hacer pruebas y cómo hacerlas para revisar posibles fallos de nuestro proyecto.
