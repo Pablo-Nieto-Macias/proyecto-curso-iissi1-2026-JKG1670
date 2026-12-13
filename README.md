@@ -601,7 +601,8 @@ Las restricciones de completitud y de disjunción del modelo conceptual no se pu
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
-<img width="3175" height="2135" alt="matriz_MC_SQL" src="https://github.com/user-attachments/assets/1e9bcf0f-6c83-4e62-933c-6129da29b42a" />
+<img width="1753" height="897" alt="Traceability Matrix_ Entities, Rules and Constraints" src="https://github.com/user-attachments/assets/ad7e3697-1fdb-4d6e-b1ca-7d7c65e505da" />
+
 
 
 ## Referencias
