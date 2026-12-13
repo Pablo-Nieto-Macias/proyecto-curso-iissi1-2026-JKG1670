@@ -1,14 +1,8 @@
--- =====================================================
--- TRIGGERS - BLOB S.A.
-
--- Reglas que NO necesitan trigger (ya estan en el script de creacion de tablas):
---   RN-1: matricula UNIQUE en Vehiculos.
---   RN-4: email UNIQUE en Usuarios.
---   RN-3: FK compuesta de Reparaciones (mecanicoId, tallerId, tipoReparacion)
---         hacia Mecanicos (id, tallerId, especialidad).
---
--- Reglas implementadas aqui con trigger: RN-2, RN-5, RN-6 y RN-7.
--- =====================================================
+-- RN-1, RN-3 y RN-4 no necesitan trigger:
+--   RN-1: matricula UNIQUE en Vehiculos
+--   RN-3: FK compuesta de Reparaciones hacia Mecanicos
+--   RN-4: email UNIQUE en Usuarios
+-- Con trigger: RN-2, RN-5, RN-6 y RN-7
 
 DROP TRIGGER IF EXISTS RN2_reparacion_vehiculo_con_cliente;
 DROP TRIGGER IF EXISTS RN5_comerciales_insert;
@@ -25,10 +19,7 @@ DROP PROCEDURE IF EXISTS comprobar_una_reparacion_por_dia;
 
 DELIMITER //
 
--- =====================================================
--- RN-2: para abrir una orden de reparacion sobre un vehiculo,
--- este debe estar asociado a un cliente.
--- =====================================================
+-- RN-2: solo se puede abrir una reparacion sobre un vehiculo que tenga cliente
 CREATE TRIGGER RN2_reparacion_vehiculo_con_cliente
 BEFORE INSERT ON Reparaciones
 FOR EACH ROW
@@ -42,12 +33,8 @@ BEGIN
     END IF;
 END //
 
--- =====================================================
--- RN-5: un empleado no puede trabajar en mas de un establecimiento a la vez;
--- si tiene varios roles, todos deben ser del mismo establecimiento.
--- El procedimiento mira los otros dos roles del empleado (el de la tabla
--- que dispara el trigger se excluye para no compararlo con su propia fila antigua).
--- =====================================================
+-- RN-5: un empleado solo puede trabajar en un establecimiento.
+-- Se comprueban los otros dos roles (el de la propia tabla se salta con p_origen)
 CREATE PROCEDURE comprobar_un_establecimiento_por_empleado(
     IN p_empleadoId INT,
     IN p_establecimientoId INT,
@@ -62,57 +49,52 @@ BEGIN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'RN-5: un empleado solo puede trabajar en un establecimiento (todos sus roles deben ser del mismo)';
     END IF;
-END//
+END //
 
 CREATE TRIGGER RN5_comerciales_insert
 BEFORE INSERT ON Comerciales
 FOR EACH ROW
 BEGIN
     CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.puntoVentaId, 'Comerciales');
-END//
+END //
 
 CREATE TRIGGER RN5_comerciales_update
 BEFORE UPDATE ON Comerciales
 FOR EACH ROW
 BEGIN
     CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.puntoVentaId, 'Comerciales');
-END//
+END //
 
 CREATE TRIGGER RN5_gestores_insert
 BEFORE INSERT ON Gestores
 FOR EACH ROW
 BEGIN
     CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.gestoriaId, 'Gestores');
-END//
+END //
 
 CREATE TRIGGER RN5_gestores_update
 BEFORE UPDATE ON Gestores
 FOR EACH ROW
 BEGIN
     CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.gestoriaId, 'Gestores');
-END//
+END //
 
 CREATE TRIGGER RN5_mecanicos_insert
 BEFORE INSERT ON Mecanicos
 FOR EACH ROW
 BEGIN
     CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.tallerId, 'Mecanicos');
-END//
+END //
 
 CREATE TRIGGER RN5_mecanicos_update
 BEFORE UPDATE ON Mecanicos
 FOR EACH ROW
 BEGIN
     CALL comprobar_un_establecimiento_por_empleado(NEW.id, NEW.tallerId, 'Mecanicos');
-END//
+END //
 
--- =====================================================
--- RN-6: cuando se registre una nueva venta en la que el concesionario
--- vende un vehiculo a un cliente, el estado del vehiculo correspondiente
--- debe cambiar automaticamente a Vendido.
--- Solo aplica si hay comprador: si el cliente vende al concesionario
--- (compradorId NULL, vendedorId informado) el vehiculo no pasa a Vendido.
--- =====================================================
+-- RN-6: al registrar una venta con comprador, el vehiculo pasa a Vendido.
+-- Si vende el cliente (compradorId NULL) no cambia el estado
 CREATE TRIGGER RN6_venta_vehiculo_vendido
 AFTER INSERT ON Ventas
 FOR EACH ROW
@@ -123,13 +105,10 @@ BEGIN
         SET v.estado = 'Vendido'
         WHERE s.id = NEW.id;
     END IF;
-END//
+END //
 
--- =====================================================
--- RN-7: un cliente no puede tener agendada mas de una reparacion
--- en el mismo dia. El cliente de una reparacion es el del vehiculo reparado,
--- y las reparaciones canceladas no cuentan como agendadas.
--- =====================================================
+-- RN-7: un cliente no puede tener mas de una reparacion agendada el mismo dia.
+-- El cliente es el dueño del vehiculo y las canceladas no cuentan
 CREATE PROCEDURE comprobar_una_reparacion_por_dia(
     IN p_reparacionId INT,
     IN p_fechaCita DATE,
@@ -156,14 +135,14 @@ BEGIN
                 SET MESSAGE_TEXT = 'RN-7: el cliente ya tiene una reparacion agendada ese dia';
         END IF;
     END IF;
-END//
+END //
 
 CREATE TRIGGER RN7_reparacion_dia_cliente_insert
 BEFORE INSERT ON Reparaciones
 FOR EACH ROW
 BEGIN
     CALL comprobar_una_reparacion_por_dia(NEW.id, NEW.fechaCita, NEW.estado);
-END//
+END //
 
 CREATE TRIGGER RN7_reparacion_dia_cliente_update
 BEFORE UPDATE ON Reparaciones
@@ -173,37 +152,3 @@ BEGIN
 END //
 
 DELIMITER ;
-
--- =====================================================
--- PRUEBAS (con los datos de 5.script_poblado_tablas.sql). Descomentar de una en una.
--- =====================================================
-
--- RN-2: debe FALLAR (el vehiculo 2, Ibiza, no tiene cliente)
--- INSERT INTO Servicios (fecha, vehiculoId) VALUES ('2026-11-25', 2);
--- INSERT INTO Reparaciones (id, descripcion, precio, duracion, fechaCita, estado, tipoReparacion, tallerId, mecanicoId)
--- VALUES (LAST_INSERT_ID(), 'Prueba RN-2', 50.00, 30, '2026-12-10', 'Pendiente', 'Mecanicas', 4, 10);
-
--- RN-3: debe FALLAR (el mecanico 10 es de Mecanicas, no de Electricas)
--- INSERT INTO Servicios (fecha, vehiculoId) VALUES ('2026-11-25', 1);
--- INSERT INTO Reparaciones (id, descripcion, precio, duracion, fechaCita, estado, tipoReparacion, tallerId, mecanicoId)
--- VALUES (LAST_INSERT_ID(), 'Prueba RN-3', 50.00, 30, '2026-12-10', 'Pendiente', 'Electricas', 4, 10);
-
--- RN-5: debe FALLAR (el empleado 5 es comercial en el establecimiento 1 y la gestoria es el 3)
--- INSERT INTO Gestores (id, gestoriaId) VALUES (5, 3);
-
--- RN-6: debe cambiar el estado del vehiculo 2 a Vendido (vende el concesionario, hay comprador)
--- INSERT INTO Servicios (fecha, vehiculoId) VALUES ('2026-11-25', 2);
--- INSERT INTO Ventas (id, fechaPublicacion, tipo, precioVenta, compradorId, vendedorId, comercialId)
--- VALUES (LAST_INSERT_ID(), '2026-11-01', 'Ocasion', 12500.00, 1, NULL, 5);
--- SELECT id, estado FROM Vehiculos WHERE id = 2;
-
--- RN-6: NO debe cambiar el estado del vehiculo 3 (el cliente 1 vende su vehiculo al concesionario)
--- INSERT INTO Servicios (fecha, vehiculoId) VALUES ('2026-11-25', 3);
--- INSERT INTO Ventas (id, fechaPublicacion, tipo, precioVenta, compradorId, vendedorId, comercialId)
--- VALUES (LAST_INSERT_ID(), NULL, 'SegundaMano', 7000.00, NULL, 1, 5);
--- SELECT id, estado FROM Vehiculos WHERE id = 3;   -- sigue Disponible
-
--- RN-7: debe FALLAR (el cliente 1 ya tiene la reparacion 7 agendada el 2026-12-02)
--- INSERT INTO Servicios (fecha, vehiculoId) VALUES ('2026-11-25', 1);
--- INSERT INTO Reparaciones (id, descripcion, precio, duracion, fechaCita, estado, tipoReparacion, tallerId, mecanicoId)
--- VALUES (LAST_INSERT_ID(), 'Prueba RN-7', 50.00, 30, '2026-12-02', 'Pendiente', 'Mecanicas', 4, 10);
