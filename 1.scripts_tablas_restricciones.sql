@@ -230,6 +230,11 @@ CREATE TABLE Ventas (
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
     CONSTRAINT RN21 CHECK (precioVenta >= 0)
+    CONSTRAINT CHK_Venta_UnCliente CHECK (
+    (compradorId IS NOT NULL AND vendedorId IS NULL)
+    OR
+    (compradorId IS NULL AND vendedorId IS NOT NULL)
+)
 );
 
 CREATE TABLE Reparaciones (
